@@ -1,0 +1,78 @@
+const BBC="assets/bbc.jpg",BAL="assets/bal.png";
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const I={ban:"M12 3a9 9 0 100 18 9 9 0 000-18zM5.7 5.7l12.6 12.6",home:"M3 11l9-8 9 8v10H3z",chat:"M21 12a8 8 0 01-11.6 7.1L3 21l1.9-5.4A8 8 0 1121 12z",users:"M16 20v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M9.5 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7M21 20v-1a4 4 0 00-3-3.9M16 4.1a3.5 3.5 0 010 6.8",cal:"M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",book:"M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14",bell:"M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4",back:"M15 5l-7 7 7 7",chev:"M9 5l7 7-7 7",send:"M4 12l16-8-6 16-3-7z",clip:"M20 11l-8 8a5 5 0 01-7-7l8-8a3.5 3.5 0 015 5l-8 8a2 2 0 01-3-3l7-7",box:"M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9",user:"M20 21v-1a5 5 0 00-5-5H9a5 5 0 00-5 5v1M12 11a4 4 0 100-8 4 4 0 000 8",plus:"M12 5v14M5 12h14",x:"M6 6l12 12M18 6L6 18",pin:"M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11zM12 12a2.5 2.5 0 100-5 2.5 2.5 0 000 5",file:"M6 3h9l4 4v14H6zM14 3v5h5",img:"M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M9 9h.01",search:"M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5",reply:"M10 8V4L3 11l7 7v-4c6 0 9 2 11 6 0-7-4-12-11-12z",fwd:"M14 8V4l7 7-7 7v-4c-6 0-9 2-11 6 0-7 4-12 11-12z",trash:"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5",copy:"M9 9h11v11H9zM5 15V4h11",flag:"M5 21V4M5 4h12l-2 4 2 4H5",bag:"M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2",bulb:"M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5V16h8v-2.5A6 6 0 0012 3z",mega:"M3 11v3h4l8 4V7L7 11zM18 9a4 4 0 010 6",out:"M9 4H5v16h4M16 8l4 4-4 4M20 12H9",pen:"M4 20h4L19 9l-4-4L4 16zM14 6l4 4",dash:"M4 20V10M10 20V4M16 20v-7M22 20H2",check:"M5 12l5 5 9-10",cog:"M12 9a3 3 0 100 6 3 3 0 000-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2",mail:"M4 6h16v12H4zM4 7l8 6 8-6",phone:"M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A15 15 0 013 6a2 2 0 012-2",lock:"M5 11h14v9H5zM8 11V8a4 4 0 018 0v3",brief:"M3 8h18v12H3zM8 8V5h8v3",cam:"M4 8h4l2-3h4l2 3h4v11H4zM12 11a3.5 3.5 0 100 7 3.5 3.5 0 000-7",shield:"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z",tag:"M3 12V4h8l10 10-8 8zM7.5 8h.01"};
+const ic=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[n]}"/></svg>`;
+/* ---------- State ---------- */
+const ADMLOGO="assets/admlogo.jpg";
+const K="bbc_v13_demo",IND=["Retail","Sales","Developer","Designer","Technology","Marketing","Consulting","Finance","Education","Healthcare","Real Estate","Trading","Freelancer","Manufacturing","Logistics","Food & Catering","Organic Food & Agriculture","Tailoring & Apparel","Textiles & Handloom","Home Interiors & Furnishing","Cleaning & Facility Services","Events & Photography","Gardening & Landscaping","Vehicle Care & Maintenance","Childcare & Learning","Other"];
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>ymd(new Date()),dplus=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)},ago=m=>Date.now()-m*6e4;
+const P=(g,n)=>`https://randomuser.me/api/portraits/${g}/${n}.jpg`,P2=(g,n)=>`https://xsgames.co/randomusers/assets/avatars/${g==="men"?"male":"female"}/${n%78}.jpg`;
+const FACE={};
+function seed(){
+const M=(id,name,g,pn,biz,desig,ind,loc,desc,sv,offer,need,cat,x={})=>({id,name,biz,desig,ind,loc,desc,services:sv,offer,need,cat,img:FACE[id]||"",img2:"",email:name.split(" ")[0].toLowerCase()+"@bbc.demo",phone:"+91 90000 0"+(1000+id),status:"approved",role:"Member",visible:true,since:String(2022+id%4),pw:"demo123",...x});
+const C=(id,n,d,c,p)=>({id,n,d,c,p});
+return{v:6,session:null,
+members:[
+M(1,"Kumaravel","men",0,"Green Basket Organic Foods","Founder","Organic Food & Agriculture","Coimbatore","We supply fresh organic vegetables, fruits, and naturally grown groceries to households and local retailers.",["Organic vegetable and fruit delivery", "Weekly family grocery baskets", "Farm-to-store supply", "Custom subscription packages"],"Fresh organic produce and reliable local delivery","Apartment communities, grocery stores, and health-conscious households",[],{email:"member@bbc.demo"}),
+M(2,"Pugazhendi","men",0,"Thanjai Heritage Catering","Founder","Food & Catering","Thanjavur","We provide traditional South Indian catering for family functions, weddings, and corporate gatherings.",["Wedding and reception catering", "Small-party food packages", "Traditional festive menus", "Corporate lunch catering"],"Freshly prepared traditional meals and event catering","Event planners, wedding halls, offices, and families",[],{email:"pugazhendi@bbc.demo"}),
+M(3,"Priya","men",0,"Kovai CleanCare Services","Founder","Cleaning & Facility Services","Coimbatore","We help homes, offices, and commercial spaces stay clean through scheduled and one-time cleaning services.",["Home deep cleaning", "Office cleaning", "Move-in and move-out cleaning", "Shop and showroom cleaning"],"Professional cleaning with flexible schedules","Apartment associations, offices, landlords, and retail stores",[],{email:"priya@bbc.demo"}),
+M(4,"Lakshmi","men",0,"Madurai Wedding Moments","Founder","Events & Photography","Madurai","We capture meaningful celebrations and help families plan memorable weddings and special events.",["Wedding photography", "Engagement and family shoots", "Birthday event coverage", "Event decoration coordination"],"Event photography and celebration planning support","Wedding planners, banquet halls, families, and event venues",[],{email:"lakshmi@bbc.demo"}),
+M(5,"Raj","men",0,"Nellai HomeStyle Interiors","Founder","Home Interiors & Furnishing","Tirunelveli","We help customers improve their living spaces with practical interior styling, furnishings, and décor.",["Room styling consultations", "Curtains and blinds", "Furniture selection support", "Home d\u00e9cor packages"],"Affordable home styling and furnishing solutions","Homeowners, property developers, rental hosts, and furniture shops",[],{email:"raj@bbc.demo"}),
+M(6,"Srinivasan","men",0,"Salem Stitch & Style","Founder","Tailoring & Apparel","Salem","We provide custom tailoring and alterations for everyday wear, uniforms, and special occasions.",["Custom blouse stitching", "Alterations and repairs", "School and office uniforms", "Festive and occasion wear"],"Made-to-measure clothing and dependable alterations","Schools, boutiques, uniform suppliers, and local families",[],{email:"srinivasan@bbc.demo"}),
+M(7,"Kavitha","men",0,"Erode Bloom Landscaping","Founder","Gardening & Landscaping","Erode","We design and maintain attractive green spaces for homes, offices, and small commercial properties.",["Garden design and setup", "Lawn and plant maintenance", "Terrace gardens", "Seasonal plant supply"],"Garden setup and regular plant-care services","Homeowners, schools, resorts, offices, and property managers",[],{email:"kavitha@bbc.demo"}),
+M(8,"Venmathi","men",0,"Trichy Care Mobility","Founder","Vehicle Care & Maintenance","Tiruchirappalli","We offer convenient vehicle cleaning and routine care services for individual and small-business customers.",["Car and two-wheeler washing", "Interior cleaning", "Fleet cleaning plans", "Pickup and drop coordination"],"Convenient vehicle cleaning and care packages","Apartment communities, taxi operators, used-car dealers, and offices",[],{email:"venmathi@bbc.demo"}),
+M(9,"Jothi","men",0,"Vellore Little Steps","Founder","Childcare & Learning","Vellore","We provide activity-based early learning and supervised childcare in a welcoming environment for young children.",["Early-learning activity sessions", "After-school supervision", "Weekend creative workshops", "Parent-child activity days"],"Child-friendly learning and supervised activities","Parents, working families, schools, and community groups",[],{email:"jothi@bbc.demo"}),
+M(10,"Prakash","men",0,"Kanchi PureCotton Textiles","Founder","Textiles & Handloom","Kanchipuram","We source and sell quality traditional textiles, cotton clothing, and gift-ready fabric products.",["Cotton clothing retail", "Traditional saree selection", "Bulk textile orders", "Corporate and festive gift sets"],"Traditional textiles and curated fabric gift packages","Boutiques, gift shops, wedding shoppers, and retail resellers",[],{email:"prakash@bbc.demo"})],
+msgs:[
+{id:21,by:2,ts:ago(7300),ty:"Message",tx:"Good morning BBC family! Reminder that the community guidelines are pinned above.",att:[]},
+{id:22,by:9,ts:ago(5700),ty:"Opportunity",tx:"We have two free slots for website audits this month for BBC members. Mention me if interested.",att:[]},
+{id:23,by:8,ts:ago(4400),ty:"Message",tx:"GST due dates are coming up. I will share a simple checklist in Learning.",att:[]},
+{id:1,by:2,ts:ago(1500),ty:"Message",tx:"Welcome everyone! Please introduce yourself and your business here.",att:[]},
+{id:2,by:3,ts:ago(1490),ty:"Message",tx:"Hello all, I help growing firms with strategy and funding readiness.",att:[],rp:1},
+{id:3,by:5,ts:ago(300),ty:"Opportunity",tx:"Looking for retail brands to pilot our compostable mailers. Small first order, long-term supply.",att:["mailer-samples.pdf"],re:{"👍":[2,3,8],"🙏":[1]}},
+{id:4,by:1,ts:ago(280),ty:"Message",tx:"@Maria Lopez we have three stores and would like to try these. Can you share a price list?",att:[],rp:3},
+{id:5,by:4,ts:ago(90),ty:"Opportunity",tx:"Cold-chain capacity available from Chennai port for Gulf exports. Please mention me for rates.",att:[]},
+{id:6,by:11,ts:ago(70),ty:"Message",tx:"@Suresh Kumar very useful, we ship handloom to Dubai every month.",att:[],rp:5},
+{id:7,by:2,ts:ago(30),ty:"Activity",tx:"We are hosting a free branding clinic next Friday for BBC members.",att:[]},
+{id:8,by:12,ts:ago(12),ty:"Message",tx:"Happy to design packaging for any of the new brands joining. 🙌",att:[]}],
+anns:[{id:1,t:"Business Growth Workshop",b:"A practical session on growing your business online. Register from the Events tab.",d:dplus(-2),status:"published"},{id:2,t:"Community guidelines",b:"Please be respectful and share only useful, relevant information with fellow members. All conversation happens in the common community chat.",d:dplus(-9),status:"published"},{id:3,t:"Draft: Annual meet plan",b:"Not yet published.",d:dplus(-1),status:"draft"}],
+events:[],
+res:[{id:1,t:"Digital Marketing Basics",ty:"Article",cat:"Marketing",d:"Choosing channels, budgeting and measuring results.",status:"published"},{id:2,t:"Five Levers of Growth",ty:"Video",cat:"Growth",d:"A 12-minute talk on growing a small business.",status:"published"},{id:3,t:"Leadership for Small Teams",ty:"Course",cat:"Leadership",d:"Four short lessons on leading with clarity.",status:"published"},{id:4,t:"GST and Invoicing Checklist",ty:"Article",cat:"Finance",d:"A simple checklist to stay compliant.",status:"published"}],
+notifs:[{id:1,ty:"approval",t:"Welcome to BBC",x:"Your registration was approved by BBC Skin.",ts:ago(2000),read:false},{id:2,ty:"ann",t:"New announcement",x:"Business Growth Workshop",ts:ago(1500),read:false},{id:4,ty:"msg",t:"Community activity",x:"Suresh Kumar shared an opportunity.",ts:ago(90),read:true}],
+pref:{ann:true,events:true,msgs:true}}}
+let S;try{S=JSON.parse(localStorage.getItem(K));if(!S||S.v!==6||!Array.isArray(S.members))S=seed()}catch(e){S=seed()}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const RL=["Pending User","Member","BBC Skin Admin"],PL=[["community","Community chat"],["directory","Member directory"],["events","Events"],["learning","Learning"],["moderate","Remove chat messages"],["approve","Approve registrations"],["members","Manage members"],["publish","Publish announcements, events, resources"],["settings","Settings & roles"]];
+function fix(){const b=["community","directory","events","learning"];
+ if(!S.perms){S.perms={};RL.forEach(r=>{S.perms[r]={};PL.forEach(([k])=>{S.perms[r][k]=r==="BBC Skin Admin"||(r==="Member"&&b.includes(k))})})}
+ S.log=S.log||[];S.payments=S.payments||[];
+ if(S.perms&&S.perms.Moderator)delete S.perms.Moderator;S.members.forEach(m=>{if(m.role==="Moderator")m.role="Member"});
+ if(!S.members.some(m=>m.id===100))S.members.push({id:100,name:"BBC Skin Team",biz:"Beyond Business Community",desig:"BBC Skin Administrator",ind:"Consulting",loc:"Puducherry",desc:"Official BBC Skin administration. We publish announcements and events, approve registrations and keep the community useful and respectful.",services:["Community management","Official events","Member support"],offer:"A trusted network for business owners",need:"",cat:[],img:ADMLOGO,phone:"",email:"admin@bbc.demo",status:"approved",role:"BBC Skin Admin",visible:false,since:"2022",pw:"admin123"});
+ save()}
+fix();
+const U={r:{n:"boot"},stack:[],q:"",ind:"",loc:"",rc:"All",seg:"up",ty:"Message",att:[],pimg:"",cq:"",pwv:false,err:{},draft:null,rs:1,af:"pending",mst:"",ac:"ann",sel:0,rp:0,tray:false,ks:null};
+const mb=id=>S.members.find(m=>m.id===id),me=()=>S.session&&mb(S.session);
+const ok=()=>{const m=me();return !!m&&m.status==="approved"&&liveMember(m)};
+const can=a=>{const m=me();return !!m&&m.status==="approved"&&liveMember(m)&&!!(S.perms&&S.perms[m.role]&&S.perms[m.role][a])};
+const adm=()=>can("settings"),prot=m=>!m||m.id===S.session||m.role==="BBC Skin Admin";
+const need=a=>{if(can(a))return true;toast("Blocked: your role lacks the “"+a+"” permission");return false};
+const fmt=t=>new Date(t).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+const tm=t=>new Date(t).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"});
+const dstr=d=>new Date(d+"T00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"long",year:"numeric"});
+const mon=d=>new Date(d+"T00:00").toLocaleString("en",{month:"short"});
+const ini=n=>n.split(" ").map(x=>x[0]).slice(0,2).join("");
+const imgFb=el=>{if(el.dataset.f){el.src=el.dataset.f;el.dataset.f=""}else el.remove()};
+const av=(m,s=44)=>`<div class="av" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.34)}px;background:hsl(${m.id*47%360},48%,40%)">${esc(ini(m.name))}${m.img?`<img src="${m.img}" ${m.img2?`data-f="${m.img2}"`:""} alt="${esc(m.name)}" loading="lazy" onerror="imgFb(this)">`:""}</div>`;
+let tt;const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2300)};
+const notify=(ty,t,x)=>{S.notifs.unshift({id:Date.now()+Math.random(),ty,t,x,ts:Date.now(),read:false})};
+const unread=()=>S.notifs.filter(n=>!n.read&&(!n.for||n.for===S.session)).length,lg=t=>{S.log.unshift({ts:Date.now(),t});S.log=S.log.slice(0,30);save()};
+const people=()=>S.members.filter(m=>m.status==="approved"&&m.role!=="BBC Skin Admin"),visible=()=>people().filter(m=>(m.visible&&!m.sleep&&!m.deact)||m.id===S.session);
+const upcoming=()=>S.events.filter(e=>e.status==="published"&&e.date>=today()).sort((a,b)=>a.date.localeCompare(b.date));
+const pubAnns=()=>S.anns.filter(a=>a.status==="published").sort((a,b)=>b.d.localeCompare(a.d));
+const pending=()=>S.members.filter(m=>m.status==="pending"||(m.plan&&m.plan.renewPending)).length;
+const empty=t=>`<div class="emp">${t}</div>`;
+const st=s=>`<span class="tag ${({approved:"ok",published:"ok",pending:"w",draft:"w",unpublished:"w",archived:"w",rejected:"e",suspended:"e",expired:"e",cancelled:"e"})[s]||""}">${s==="suspended"?"blocked":s}</span>`;
+const BAL_LT="assets/bal-lt.png";
+const pwb=`<div class="pw2">POWERED BY <img src="${BAL}" alt="Balsam Creative Technology"></div>`;
+const pwbL=pwb.replace(BAL,BAL_LT);
